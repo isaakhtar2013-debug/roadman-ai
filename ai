@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YOUNGISA AI | Roadman Edition</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090909;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:17px;display:flex;align-items:center;
+ gap:12px;background:#111;
+ border-bottom:2px solid #e00020;
+}
+.logo{
+ background:#e00020;padding:11px 15px;
+ border-radius:12px;font-size:25px;
+ font-weight:900;
+}
+.brand{font-size:19px;font-weight:900}
+.tag{color:#e00020;font-size:10px}
+.status{margin-left:auto;color:#00df77;font-size:11px}
+main{max-width:750px;margin:auto;padding:20px}
+.hero{text-align:center;padding:45px 5px 20px}
+h1{font-size:37px;margin:5px}
+h1 span{color:#e00020}
+.hero p{color:#999}
+.pills{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.pill{
+ border:1px solid #e00020;color:#ff5267;
+ padding:7px 12px;border-radius:20px;font-size:12px;
+}
+#chat{margin:30px 0 120px}
+.message{
+ padding:15px;margin:13px 0;
+ background:#1b1b1b;border:1px solid #333;
+ border-radius:14px;line-height:1.6;
+ overflow-wrap:anywhere;white-space:pre-wrap;
+}
+.user{
+ background:#50101b;border-color:#a90020;
+ margin-left:35px;
+}
+.bot{border-left:3px solid #e00020}
+.inputbox{
+ position:fixed;bottom:15px;left:50%;
+ transform:translateX(-50%);
+ width:min(720px,calc(100% - 25px));
+ display:flex;gap:8px;background:#191919;
+ padding:9px;border:1px solid #444;
+ border-radius:15px;
+}
+input{
+ flex:1;min-width:0;background:transparent;
+ border:0;outline:0;color:white;
+ padding:12px;font-size:16px;
+}
+button{
+ background:#e00020;color:white;border:0;
+ padding:12px 17px;border-radius:11px;
+ font-weight:bold;
+}
+small{color:#777}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">Y</div>
+ <div>
+  <div class="brand">YOUNGISA AI</div>
+  <div class="tag">ROADMAN EDITION 🥷</div>
+ </div>
+ <div class="status">● READY</div>
+</header>
+
+<main>
+ <section class="hero">
+  <h1>YO, WHAT'S <span>GOOD?</span></h1>
+  <p>Man's AI assistant. Don't ask silly questions 😂</p>
+  <div class="pills">
+   <div class="pill">HOMEWORK</div>
+   <div class="pill">QUESTIONS</div>
+   <div class="pill">ADVICE</div>
+   <div class="pill">CHAT</div>
+  </div>
+ </section>
+
+ <div id="chat">
+  <div class="message bot">
+   Yo! Welcome to YOUNGISA AI. 🥷
+
+   What's the situation then?
+   Ask me anything. I'll help you out,
+   but don't come with nonsense 😂
+  </div>
+ </div>
+</main>
+
+<div class="inputbox">
+ <input id="question"
+ placeholder="Chat to YOUNGISA AI..."
+ autocomplete="off">
+ <button onclick="send()">SEND</button>
+</div>
+
+<script>
+const chat=document.getElementById("chat");
+const input=document.getElementById("question");
+
+const replies=[
+ "Bro really came here and asked that 😂",
+ "Say less, I've got you. Let's break it down.",
+ "Allow the waffle. Here's what you need to know.",
+ "That's a mad question still 😭",
+ "Listen, let me explain this properly.",
+ "You're asking the right questions now.",
+ "Respectfully, let's get this sorted."
+];
+
+function send(){
+ const q=input.value.trim();
+ if(!q)return;
+
+ const user=document.createElement("div");
+ user.className="message user";
+ user.textContent=q;
+ chat.appendChild(user);
+
+ const bot=document.createElement("div");
+ bot.className="message bot";
+ bot.textContent=replies[Math.floor(Math.random()*replies.length)]
+ +"\n\nI'm currently in demo mode. Connect my AI brain to get real answers!";
+ chat.appendChild(bot);
+
+ input.value="";
+ window.scrollTo(0,document.body.scrollHeight);
+}
+
+input.addEventListener("keydown",e=>{
+ if(e.key==="Enter")send();
+});
+</script>
+</body>
+</html>
